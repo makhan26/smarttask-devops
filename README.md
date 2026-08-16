@@ -2,7 +2,8 @@
 
 > **Examen Microservices, Docker & Jenkins** - Master 1 ISI 2025-2026  
 > **Professeur :** Constantin S.E BASSENE  
-> **Auteur :** Papa Makhan Ibrahima Camara   
+> **Auteur :** Papa Makhan Ibrahima Camara  
+ 
 
 ---
 
