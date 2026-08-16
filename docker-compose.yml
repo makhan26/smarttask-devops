@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  # ==========================================
+  # Service Base de Données (PostgreSQL)
+  # ==========================================
+  database:
+    image: postgres:16-alpine
+    container_name: smarttask-database
+    restart: always
+    environment:
+      POSTGRES_DB: smarttask_db
+      POSTGRES_USER: smartuser
+      POSTGRES_PASSWORD: smartpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - smarttask-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartuser -d smarttask_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ==========================================
+  # Service Backend (API REST Node.js)
+  # ==========================================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: smarttask-backend:latest
+    container_name: smarttask-backend
+    restart: always
+    environment:
+      PORT: 5000
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_NAME: smarttask_db
+      DB_USER: smartuser
+      DB_PASSWORD: smartpassword
+    ports:
+      - "5000:5000"
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - smarttask-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5000/api/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)}).on('error', () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ==========================================
+  # Service Frontend (Nginx & Web App)
+  # ==========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: smarttask-frontend:latest
+    container_name: smarttask-frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - smarttask-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:80/"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+# ==========================================
+# Volumes Persistants
+# ==========================================
+volumes:
+  postgres_data:
+    name: smarttask_postgres_data
+
+# ==========================================
+# Réseau Dédié
+# ==========================================
+networks:
+  smarttask-network:
+    name: smarttask-network
+    driver: bridge

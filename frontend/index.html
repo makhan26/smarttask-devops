@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTask - Plateforme de Gestion des Tâches</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <div class="logo-icon">⚡</div>
+                <div>
+                    <h1>SmartTask <span class="badge">DevOps Edition</span></h1>
+                    <p class="subtitle">SmartTech - Architecture Microservices & Déploiement CI/CD</p>
+                </div>
+            </div>
+            <div class="status-panel">
+                <div class="status-indicator">
+                    <span class="dot" id="apiDot"></span>
+                    <span id="apiStatus">Connexion API...</span>
+                </div>
+                <div class="tech-stack-badges">
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Compose</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Jenkins</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="main-grid">
+            <!-- Left Column: Add Task Form -->
+            <section class="card form-card">
+                <h2>➕ Ajouter une Tâche</h2>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Titre de la tâche *</label>
+                        <input type="text" id="taskTitle" placeholder="Ex: Configurer le webhook GitHub" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDesc">Description</label>
+                        <textarea id="taskDesc" rows="3" placeholder="Détails de la tâche..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskStatus">Statut initial</label>
+                        <select id="taskStatus">
+                            <option value="TODO">📌 À faire (TODO)</option>
+                            <option value="IN_PROGRESS">⏳ En cours (IN_PROGRESS)</option>
+                            <option value="DONE">✅ Terminé (DONE)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="btnSubmit">
+                        <span>Ajouter la tâche</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right Column: Task List -->
+            <section class="card list-card">
+                <div class="list-header">
+                    <h2>📋 Liste des Tâches (<span id="taskCount">0</span>)</h2>
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="ALL">Toutes</button>
+                        <button class="filter-btn" data-filter="TODO">À faire</button>
+                        <button class="filter-btn" data-filter="IN_PROGRESS">En cours</button>
+                        <button class="filter-btn" data-filter="DONE">Terminées</button>
+                    </div>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <div class="loading-spinner">Chargement des microservices...</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>SmartTech &copy; 2026 - Ego Pani The King</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
